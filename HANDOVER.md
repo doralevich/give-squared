@@ -1,78 +1,74 @@
-# Give Squared — Website Handover Guide
+# Give Squared — Website Handover Runbook
 
-This guide walks you through taking full ownership of the givesquared.org
-website: the files, the hosting, the domain, and email. No coding
-experience needed — each piece is a one-time account setup plus a transfer
-that Designs By Dave O. initiates.
+Goal: Give Squared owns everything (files, hosting, domain, email) behind
+**one email login**, with zero technical work on their end. Designs By
+Dave O. performs all steps below, then hands the client the filled-in
+credentials sheet at the bottom. The client never edits code — text
+changes go through DBDO (or anyone they choose later).
 
-## What you're taking over
+Running cost after handover: **$0/month** (domain renewal ~$12/yr at the
+registrar is the only recurring cost).
 
-| Piece | What it is | Where it lives today |
+## Steps (DBDO performs all of these)
+
+### 1. Create the organization's master email login
+Create a Google account in the org's name (e.g. `givesquared.site@gmail.com`),
+or use an email address the client already has if they prefer. This one
+login is the recovery address and username for everything below. Choose a
+strong password; it goes on the credentials sheet.
+
+### 2. Create the org's GitHub account
+Sign up at github.com with the master email (username e.g. `givesquared`).
+This account will hold the website files.
+
+### 3. Transfer the repository
+From the current repo: *Settings → Danger Zone → Transfer ownership →*
+`givesquared`. Accept the transfer email from the org's GitHub account.
+
+### 4. Create the org's Vercel account and deploy
+At vercel.com, sign up with **"Continue with GitHub"** as the org's GitHub
+account (no separate password to track — Vercel login *is* the GitHub
+login). Then *Add New → Project → Import* `give-squared` → Deploy.
+
+### 5. Move the domains
+- In the **new** Vercel project: *Settings → Domains* → add
+  `givesquared.org` and `www.givesquared.org`.
+- In the **old** DBDO Vercel project: remove both domains.
+- DNS already points at Vercel, so the site flips with no downtime.
+- At the registrar, move the givesquared.org registration into an account
+  under the master email (or update the account's email/owner details).
+
+### 6. Set up the contact email (forwarding — simplest)
+At the registrar (or DNS host), turn on **email forwarding**:
+`info@givesquared.org` → the inbox the client actually reads. Most
+registrars include this free. The site's Contact buttons already point at
+`info@givesquared.org`, so they start working immediately.
+*(Optional upgrade later: Google for Nonprofits gives a 501(c)(3) free
+Google Workspace — a real info@ inbox — but forwarding is the right
+starting point for this client.)*
+
+### 7. Fill in the credentials sheet and hand it over
+Print or hand it over privately — don't email passwords.
+
+---
+
+## Credentials sheet (fill in and deliver)
+
+**GIVE SQUARED — YOUR WEBSITE KEYS**
+
+Your website givesquared.org runs itself and costs nothing per month.
+You don't need to log in to anything for it to keep working. Keep this
+sheet somewhere safe — it's the ownership paperwork for your website.
+
+| What | Where | Login |
 | --- | --- | --- |
-| Website files | This repository (one page: `index.html` + `logo.png`) | GitHub, under Designs By Dave O.'s account |
-| Hosting | Serves the site at givesquared.org; redeploys automatically on every edit | Vercel (free tier covers this site) |
-| Domain | The givesquared.org name itself | Current registrar account |
-| Email | The `info@givesquared.org` address the site's Contact buttons use | To be set up (see step 4) |
+| Master email (owns everything) | google.com | email: ______________ / password: ______________ |
+| Website files | github.com | username: ______________ / password: ______________ |
+| Website hosting | vercel.com | click "Continue with GitHub" — same login as above |
+| Domain name (renews ~$12/yr) | ______________ (registrar) | username: ______________ / password: ______________ |
+| Contact email | info@givesquared.org forwards to: ______________ | managed at the registrar above |
 
-## Step 1 — Create your two accounts (15 minutes, both free)
-
-1. **GitHub** (stores the website files): sign up at github.com — ideally
-   as an organization account named `givesquared` so it isn't tied to one
-   person.
-2. **Vercel** (hosting): sign up at vercel.com using **"Continue with
-   GitHub"** with the account from step 1. The free Hobby plan is more
-   than enough for this site.
-
-Send your GitHub username to Designs By Dave O. once both exist.
-
-## Step 2 — Receive the website files (GitHub transfer)
-
-Designs By Dave O. transfers the repository to you:
-*GitHub → this repo → Settings → Danger Zone → Transfer ownership →
-enter your GitHub username/organization.* You'll get an email to accept.
-
-After this, the files are yours; nobody else can change them.
-
-## Step 3 — Receive the hosting (Vercel)
-
-Simplest path — import fresh under your own account (5 minutes):
-
-1. In **your** Vercel account: *Add New → Project → Import* the
-   `give-squared` repository (visible after step 2). No build settings —
-   just click Deploy.
-2. In the new project: *Settings → Domains* → add `givesquared.org` and
-   `www.givesquared.org`.
-3. Designs By Dave O. removes those two domains from the old Vercel
-   project at the same time, and the site flips to your account with no
-   downtime (DNS already points at Vercel).
-
-From then on, hosting bills (currently $0) and controls are entirely yours.
-
-## Step 4 — The domain and email
-
-- **Domain**: whoever manages the registrar account for givesquared.org
-  should move it into Give Squared's own registrar account (every
-  registrar has a transfer or account-change flow). The DNS records
-  pointing at Vercel stay exactly as they are — the website is unaffected.
-- **Email**: as a 501(c)(3) you qualify for **Google for Nonprofits**
-  (google.com/nonprofits), which includes Google Workspace free — that
-  gives you a real `info@givesquared.org` inbox in Gmail. During setup,
-  Google will ask you to add MX records at your DNS host; this doesn't
-  touch the website records. (Zoho Mail's free tier is a lighter
-  alternative.) The site's Contact Us buttons already point at
-  `info@givesquared.org`, so they start working the moment the mailbox
-  exists.
-
-## Making updates afterward
-
-The site is one file. To change text:
-
-1. On github.com, open your `give-squared` repository → click
-   `index.html` → click the pencil icon (Edit).
-2. Change the text, then **Commit changes**.
-3. Vercel redeploys automatically — the live site updates in about a
-   minute.
-
-No software to install, nothing else to do. For bigger changes (new
-sections, new pages, a redesign), Designs By Dave O. is happy to help —
-daveo@designsbydaveo.com.
+**Want to change something on the site?** Email the new wording to
+daveo@designsbydaveo.com and it'll be live usually the same day. Any web
+person you ever hire can also make changes with the logins above — that's
+what owning it means.
